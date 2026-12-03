@@ -152,7 +152,6 @@ p { margin: 0; }
 }
 .iphone .glass { position: relative; padding: 2.2%; border-radius: 15.6% / 7.2%; background: #000; }
 .iphone img { width: 100%; aspect-ratio: 1320 / 2868; object-fit: cover; border-radius: 13.6% / 6.3%; }
-.iphone .glass::after { content: ""; position: absolute; top: 3.4%; left: 50%; width: 29%; height: 3%; transform: translateX(-50%); background: #000; border-radius: 999px; }
 .ipad { position: relative; width: 100%; padding: .8%; border-radius: 5.4% / 4.1%;
   background: linear-gradient(120deg, #3a3a3e, #18181a 40%, #3f3f44 70%, #18181a);
   box-shadow: 0 50px 90px -30px #000, 0 0 0 1px rgba(255,255,255,.06); }
@@ -273,8 +272,6 @@ section.block { padding-block: 120px 0; }
 .duo img { width: 100%; border-radius: 7.4% / 5.2%; }
 .duo.closed img { aspect-ratio: 1398 / 2034; object-fit: cover; }
 .duo.open img { aspect-ratio: 2853 / 2007; object-fit: cover; border-radius: 3.4% / 4.8%; }
-.duo .hinge { position: absolute; top: 1.4%; bottom: 1.4%; left: 50%; width: 10px; transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.07) 45%, rgba(0,0,0,.35) 55%, transparent); pointer-events: none; }
 .duo figcaption { margin-top: 18px; text-align: center; font-size: 14px; color: var(--ink-soft); }
 .duo-arrow { text-align: center; color: var(--green); font-size: 26px; }
 @media (max-width: 720px) {
