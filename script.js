@@ -19,7 +19,13 @@
     var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) { scene.classList.add("on"); }
     else {
+      // Only while it can be seen: no work when the hero is scrolled away or the tab is hidden.
+      var visible = true;
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(scene);
+      }
       var cycle = function () {
+        if (!visible || document.hidden) return;
         scene.classList.add("on");
         setTimeout(function () { scene.classList.remove("on"); }, 5200);
       };
@@ -64,9 +70,14 @@
 (function () {
   var btn = document.querySelector(".menu-btn"), menu = document.getElementById("menu");
   if (!btn || !menu) return;
-  function set(open) { menu.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false"); }
-  btn.addEventListener("click", function (e) { e.stopPropagation(); set(menu.hidden); });
+  function set(open, fromKeyboard) {
+    menu.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    // With the keyboard, focus goes into the list when it opens and back to the button when it closes.
+    if (fromKeyboard) { if (open) { var first = menu.querySelector("a"); if (first) first.focus(); } else { btn.focus(); } }
+  }
+  btn.addEventListener("click", function (e) { e.stopPropagation(); set(menu.hidden, e.detail === 0); });
   menu.addEventListener("click", function (e) { if (e.target.tagName === "A") set(false); });
   document.addEventListener("click", function (e) { if (!menu.hidden && !menu.contains(e.target)) set(false); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) set(false, true); });
 })();
