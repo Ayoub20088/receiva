@@ -242,11 +242,21 @@ section.block { padding-block: 120px 0; }
 .compare-labels { display: flex; justify-content: space-between; max-width: 320px; margin: 18px auto 0; color: var(--ink-soft); font-size: 14px; }
 
 /* iPad */
-.ipads { position: relative; margin: 64px auto 0; max-width: 980px; padding-bottom: 12%; }
-.ipads .ipad { width: 78%; }
-.ipads .ipad:first-child { position: relative; z-index: 1; opacity: .85; }
-.ipads .ipad:last-child { position: absolute; right: 0; top: 16%; z-index: 2; }
-.ipad img { aspect-ratio: 4 / 3; }
+.ipads { margin: 64px auto 0; max-width: 1040px; display: grid; grid-template-columns: 34fr 66fr; gap: 5%; align-items: center; perspective: 1800px; }
+.ipads > * { min-width: 0; }
+.ipad.tall img { aspect-ratio: 3 / 4; }
+.ipad.wide img { aspect-ratio: 4 / 3; }
+.ipad.tall { border-radius: 5.6% / 4.2%; }
+.ipad.tall .glass { padding: 3.4%; border-radius: 5% / 3.8%; }
+.ipad.tall img { border-radius: 3.2% / 2.4%; }
+.tilt { transform: rotateY(-16deg) rotateX(6deg) rotateZ(-1deg); transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.tilt .ipad { box-shadow: -40px 60px 90px -30px #000, 0 0 0 1px rgba(255,255,255,.06), 0 30px 140px -50px var(--green-glow); }
+.ipads:hover .tilt { transform: rotateY(-8deg) rotateX(3deg); }
+@media (max-width: 720px) {
+  .ipads { grid-template-columns: 1fr; gap: 40px; }
+  .ipad.tall { width: 66%; margin: 0 auto; }
+  .tilt { transform: rotateY(-10deg) rotateX(4deg); }
+}
 
 /* Pricing */
 .prices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 52px; }
