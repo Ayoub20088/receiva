@@ -321,6 +321,8 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 footer nav a { text-decoration: none; color: var(--ink-soft); font-size: 15px; }
 footer nav a:hover { color: var(--ink); }
 footer .copy { color: var(--ink-soft); font-size: 14px; }
+footer .copy a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+footer .copy a:hover { color: var(--green); }
 
 /* Text pages (Support, Contact, Privacy, Terms) */
 .doc { max-width: 760px; margin: 0 auto; padding-block: 64px 0; }
