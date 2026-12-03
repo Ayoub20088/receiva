@@ -62,7 +62,7 @@ p { margin: 0; }
 }
 .btn-green:hover { transform: translateY(-1px); }
 .btn-green:active { transform: scale(.97); }
-.menu-btn { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border-radius: 12px;
+.menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border-radius: 12px;
   border: 1px solid var(--line-2); background: var(--card); color: var(--ink); cursor: pointer; transition: transform .15s ease; }
 .menu-btn:active { transform: scale(.94); }
 .menu { position: absolute; top: calc(66px + env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); width: min(320px, calc(100% - 32px));
@@ -70,7 +70,7 @@ p { margin: 0; }
 .menu[hidden] { display: none; }
 .menu a { display: block; padding: 13px 14px; border-radius: 12px; text-decoration: none; font-size: 16px; font-weight: 500; }
 .menu a:hover, .menu a:active { background: var(--card-2); }
-@media (max-width: 820px) { .nav > a.hide-sm { display: none; } .menu-btn { display: inline-flex; } .nav { gap: 12px; } }
+@media (max-width: 820px) { .nav > a.hide-sm { display: none; } .nav { gap: 12px; } }
 
 /* App Store badge (Apple's artwork, unchanged) */
 .badge-store { display: inline-block; line-height: 0; border-radius: 12px; transition: transform .15s ease; }
