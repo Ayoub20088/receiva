@@ -359,3 +359,6 @@ footer .copy a:hover { color: var(--green); }
   html { scroll-behavior: auto; }
   .beam { display: none; }
 }
+
+/* If a picture ever fails to load, the frame stays clean instead of showing its description text. */
+.glass img { font-size: 0; color: transparent; }
