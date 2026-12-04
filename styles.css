@@ -88,7 +88,8 @@ p { margin: 0; }
 .hero h1 em { font-style: normal; color: var(--green); }
 .hero .lede { font-size: clamp(18px, 1.9vw, 21px); color: var(--ink-soft); max-width: 34ch; margin-top: 22px; }
 .hero .cta { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
-@media (max-width: 920px) {
+/* Two columns only when the scene has its full 560px: narrower, the phone covered the receipt's prices. */
+@media (max-width: 1120px) {
   .hero { grid-template-columns: 1fr; text-align: center; padding-top: 48px; gap: 56px; }
   .hero .lede { margin-inline: auto; }
   .hero .cta { justify-content: center; flex-direction: column; }
@@ -142,6 +143,7 @@ p { margin: 0; }
   .chip .dot { width: 22px; height: 22px; }
   .c1 { left: 96px; top: 24px; } .c2 { left: 110px; top: 214px; } .c3 { left: 84px; top: 306px; } .c4 { left: 120px; top: 400px; }
 }
+@media (max-width: 360px) { .c2 { left: 96px; } }
 
 /* Devices */
 .iphone {

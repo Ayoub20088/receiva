@@ -80,4 +80,6 @@
   menu.addEventListener("click", function (e) { if (e.target.tagName === "A") set(false); });
   document.addEventListener("click", function (e) { if (!menu.hidden && !menu.contains(e.target)) set(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) set(false, true); });
+  // Tabbing past the last link closes the list.
+  menu.addEventListener("focusout", function (e) { if (!menu.hidden && e.relatedTarget && !menu.contains(e.relatedTarget) && e.relatedTarget !== btn) set(false); });
 })();
